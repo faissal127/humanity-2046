@@ -1,0 +1,3 @@
+-r requirements.txt
+# Pilote PostgreSQL (uniquement si DATABASE_URL pointe vers PostgreSQL)
+psycopg[binary]>=3.2

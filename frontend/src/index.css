@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/* Mode jour/nuit piloté par la classe .light sur <html> */
+@custom-variant light (&:where(.light, .light *));
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-display: "Orbitron", "Eurostile", "Segoe UI", system-ui, sans-serif;
+  --color-night-950: #030510;
+  --color-night-900: #050816;
+  --color-night-800: #0a1028;
+  --color-night-700: #111a3d;
+  --color-electric: #3b82f6;
+  --color-cyan-glow: #22d3ee;
+  --color-violet-glow: #a78bfa;
+  --color-eco: #34d399;
+}
+
+:root {
+  --bg: #050816;
+  --bg-soft: #0a1028;
+  --panel: rgba(13, 20, 48, 0.72);
+  --panel-border: rgba(103, 232, 249, 0.18);
+  --text: #f1f5ff;
+  --text-muted: #a5b4d4;
+  color-scheme: dark;
+}
+
+.light {
+  --bg: #eef3ff;
+  --bg-soft: #ffffff;
+  --panel: rgba(255, 255, 255, 0.82);
+  --panel-border: rgba(37, 99, 235, 0.22);
+  --text: #0b1230;
+  --text-muted: #44507a;
+  color-scheme: light;
+}
+
+html, body, #root { min-height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.bg-aurora {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(59, 130, 246, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgba(167, 139, 250, 0.16), transparent 60%),
+    radial-gradient(700px 400px at 50% 120%, rgba(34, 211, 238, 0.10), transparent 60%),
+    var(--bg);
+}
+
+@layer components {
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 1rem;
+}
+
+.text-muted { color: var(--text-muted); }
+
+.text-gradient {
+  background: linear-gradient(90deg, #67e8f9, #60a5fa 45%, #c4b5fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .7rem 1.25rem; border-radius: .75rem; font-weight: 600; letter-spacing: .02em;
+  transition: transform .15s ease, box-shadow .2s ease, background .2s ease, opacity .2s;
+  cursor: pointer; border: 1px solid transparent;
+}
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn:not(:disabled):hover { transform: translateY(-1px); }
+.btn-primary {
+  background: linear-gradient(90deg, #06b6d4, #3b82f6 55%, #8b5cf6);
+  color: white; box-shadow: 0 0 24px rgba(34, 211, 238, 0.35);
+}
+.btn-primary:not(:disabled):hover { box-shadow: 0 0 36px rgba(34, 211, 238, 0.55); }
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--panel-border); }
+.btn-ghost:hover { background: rgba(103, 232, 249, 0.08); }
+.btn-danger { background: #b91c1c; color: white; }
+
+.input {
+  width: 100%; padding: .65rem .85rem; border-radius: .6rem;
+  background: rgba(2, 6, 23, 0.45); color: var(--text);
+  border: 1px solid var(--panel-border); outline: none;
+}
+.light .input { background: #fff; }
+.input:focus { border-color: #22d3ee; box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25); }
+
+.label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: .35rem; color: var(--text-muted); }
+}
+
+/* Focus visible pour la navigation au clavier */
+:focus-visible { outline: 3px solid #22d3ee; outline-offset: 2px; border-radius: 6px; }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 100; padding: .75rem 1rem;
+  background: #22d3ee; color: #020617; font-weight: 700;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+.grid-floor {
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.scrollbar-thin::-webkit-scrollbar { height: 8px; width: 8px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(103, 232, 249, 0.3); border-radius: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@keyframes float-slow { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+.animate-float { animation: float-slow 6s ease-in-out infinite; }
+@keyframes scan { from { transform: translateY(-100%) } to { transform: translateY(100%) } }
